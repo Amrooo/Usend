@@ -4,7 +4,6 @@ import { Mail, Lock, X, ShieldAlert, Loader2, ArrowRight } from 'lucide-react';
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { auth, db } from '../firebase';
-import { signInWithEmailAndPassword } from 'firebase/auth';
 import { Screen } from '../types';
 import { useApp } from '../context/AppContext';
 import LogoIcon from './LogoIcon';
@@ -14,9 +13,11 @@ interface LoginModalProps {
   onClose: () => void;
   defaultRole: 'admin' | 'merchant' | 'user' | 'driver';
   onNavigate: (screen: Screen) => void;
+  initialEmail?: string;
+  trackingOrderNotice?: string | null;
 }
 
-export default function LoginModal({ isOpen, onClose, defaultRole, onNavigate }: LoginModalProps) {
+export default function LoginModal({ isOpen, onClose, defaultRole, onNavigate, initialEmail = '', trackingOrderNotice = null }: LoginModalProps) {
   const { setUser } = useApp();
   const [email, setEmail] = useState('');
   const [selectedRole, setSelectedRole] = useState(defaultRole);

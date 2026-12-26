@@ -26,15 +26,15 @@ const SmartChatbot = React.lazy(() => import('../components/SmartChatbot'));
 const LoginModal = React.lazy(() => import('../components/LoginModal'));
 const GuestOrderModal = React.lazy(() => import('../components/GuestOrderModal'));
 const OrderWizard = React.lazy(() => import('../components/OrderWizard'));
-import uaeFlag from '../assets/uae-flag.webp';
-import heroTruck from '../assets/hero-truck.webp';
-import shipmentImg from '../assets/shipment.webp';
-import sectorContainer from '../assets/sector-container.webp';
-import ctaCargoShip from '../assets/cta-cargo-ship.webp';
-import heroCourierRider from '../assets/hero-courier-rider.jpg';
-import heroDubaiSkyline from '../assets/hero-dubai-skyline.jpg';
+import uaeFlag from '../assets/uae-flag.jpg';
+import heroTruck from '../assets/hero-truck.png';
+import shipmentImg from '../assets/shipment.png';
+import sectorContainer from '../assets/sector-container.png';
+import ctaCargoShip from '../assets/cta-cargo-ship.png';
+import heroCourierRider from '../assets/hero-truck.png';
+import heroDubaiSkyline from '../assets/sector-container.png';
 import heroVideo from '../assets/hero-video.mp4';
-import aiFaceIcon from '../assets/ai.webp';
+import aiFaceIcon from '../assets/ai.png';
 
 const AiFace3DIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
   <img src={aiFaceIcon} alt="AI Chatbot" className={`object-contain ${className}`} />
@@ -683,7 +683,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
   return (
     <div 
       id="landing-root"
-      className="min-h-screen bg-[#FAF9F6] text-[#1A1A1D] font-sans selection:bg-[#E8723E]/20 overflow-x-hidden relative flex flex-col w-full" 
+      className="min-h-screen bg-[#FAF9F6] text-[#1A1A1D] font-sans selection:bg-[#2563EB]/20 overflow-x-hidden relative flex flex-col w-full" 
       dir={isRTL ? "rtl" : "ltr"} 
       ref={targetRef}
     >
@@ -699,16 +699,30 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
       
       {/* ── HERO & ORDER WIZARD CONTAINER ── */}
       <div className="w-full relative z-10 bg-transparent px-3 sm:px-6 md:px-10 lg:px-14 pt-20 sm:pt-24 pb-0 flex flex-col">
-        {/* ── STUDIO PASTEL MESH HERO CARD ── */}
-        <section className="relative w-full rounded-[2rem] sm:rounded-[2.75rem] overflow-hidden border border-[#FFE4D6]/80 bg-gradient-to-br from-[#FEF9C3]/75 via-[#FFF8F3] to-[#FFE4E1]/80 shadow-[0_24px_70px_rgba(26,26,29,0.05)] px-4 sm:px-8 md:px-14 pt-10 sm:pt-14 pb-8 sm:pb-12 order-1">
+        {/* ── STUDIO HERO CARD WITH BACKGROUND VIDEO ── */}
+        <section className="relative w-full rounded-[2rem] sm:rounded-[2.75rem] overflow-hidden border border-[#BFDBFE]/80 bg-gradient-to-br from-[#EFF6FF] via-[#F8FAFC] to-[#DBEAFE] shadow-[0_24px_70px_rgba(29,78,216,0.08)] px-4 sm:px-8 md:px-14 pt-10 sm:pt-14 pb-8 sm:pb-12 order-1">
+          {/* Background Video Layer */}
+          <video
+            src="/usend-hero.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            poster={heroTruck}
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover opacity-35 pointer-events-none select-none"
+          />
+          {/* Translucent Light Scrim for Crisp Readability */}
+          <div className="absolute inset-0 bg-gradient-to-br from-white/75 via-[#EFF6FF]/65 to-[#DBEAFE]/75 pointer-events-none" />
           {/* Subtle Ambient Studio Glows */}
-          <div className="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#FEF08A]/45 blur-[90px] pointer-events-none" />
-          <div className="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-[#FECACA]/45 blur-[100px] pointer-events-none" />
+          <div className="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-[#93C5FD]/35 blur-[90px] pointer-events-none" />
+          <div className="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-[#BFDBFE]/45 blur-[100px] pointer-events-none" />
 
           <div className="max-w-5xl mx-auto text-center relative z-10 flex flex-col items-center">
             {/* Top Announcement Pill */}
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/95 border border-zinc-200/80 shadow-xs text-[11px] font-semibold text-[#1A1A1D] mb-5 sm:mb-6">
-              <span className="px-2 py-0.5 rounded-full bg-[#C2410C] text-white text-[9px] font-black uppercase tracking-wider">
+              <span className="px-2 py-0.5 rounded-full bg-[#1D4ED8] text-white text-[9px] font-black uppercase tracking-wider">
                 {tr('NEW', 'جديد', 'НОВОЕ')}
               </span>
               <span className="text-zinc-700 font-semibold">{content.heroBadge}</span>
@@ -754,10 +768,10 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => setGuestModalOpen(true)}
-                className="bg-[#1A1A1D] hover:bg-[#2A2A2E] text-white px-7 py-3.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-2 shadow-[0_12px_28px_rgba(26,26,29,0.18)] transition-colors cursor-pointer group"
+                className="bg-[#1D4ED8] hover:bg-[#1E40AF] text-white px-7 py-3.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-2 shadow-[0_12px_28px_rgba(29,78,216,0.28)] transition-colors cursor-pointer group"
               >
                 <span>{tr('Ship Now', 'ابدأ طلبك الآن', 'Оформить доставку')}</span>
-                <ArrowUpRight className="w-4 h-4 text-[#FDBA74] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100" />
+                <ArrowUpRight className="w-4 h-4 text-[#BFDBFE] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 rtl:-scale-x-100" />
               </motion.button>
               <motion.button
                 whileHover={{ scale: 1.02 }}
@@ -769,7 +783,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                 className="bg-white/95 hover:bg-white text-[#1A1A1D] border border-zinc-200/90 px-6 py-3.5 rounded-full font-bold text-xs sm:text-sm flex items-center gap-2 shadow-xs transition-colors cursor-pointer"
               >
                 <span>{tr('Shipping Rates Calculator', 'حاسبة أسعار الشحن', 'Калькулятор доставки')}</span>
-                <ChevronDown className="w-4 h-4 text-[#C2410C]" />
+                <ChevronDown className="w-4 h-4 text-[#1D4ED8]" />
               </motion.button>
             </div>
 
@@ -784,7 +798,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                     </span>
                     <span className="text-base font-extrabold text-[#1A1A1D] tracking-tight">REQ-2270</span>
                   </div>
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FFF1ED] border border-[#FFDAD0] text-[#C2410C] text-[10px] font-extrabold uppercase">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] text-[10px] font-extrabold uppercase">
                     <Check className="w-3 h-3" />
                     {tr('Delivered', 'تم التسليم', 'Доставлено')}
                   </span>
@@ -792,18 +806,18 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
 
                 {/* 4-Node Warm Orange Dotted Progress Track */}
                 <div className="my-5 flex items-center justify-between gap-1.5">
-                  <div className="w-6 h-6 rounded-full bg-[#E8723E] text-[#1A1A1D] flex items-center justify-center shrink-0">
+                  <div className="w-6 h-6 rounded-full bg-[#2563EB] text-[#1A1A1D] flex items-center justify-center shrink-0">
                     <Check className="w-3.5 h-3.5" />
                   </div>
-                  <div className="flex-1 border-t-2 border-dotted border-[#E8723E]/70" />
-                  <div className="w-6 h-6 rounded-full bg-[#E8723E] text-[#1A1A1D] flex items-center justify-center shrink-0">
+                  <div className="flex-1 border-t-2 border-dotted border-[#2563EB]/70" />
+                  <div className="w-6 h-6 rounded-full bg-[#2563EB] text-[#1A1A1D] flex items-center justify-center shrink-0">
                     <Check className="w-3.5 h-3.5" />
                   </div>
-                  <div className="flex-1 border-t-2 border-dotted border-[#E8723E]/70" />
-                  <div className="w-6 h-6 rounded-full bg-[#E8723E] text-[#1A1A1D] flex items-center justify-center shrink-0">
+                  <div className="flex-1 border-t-2 border-dotted border-[#2563EB]/70" />
+                  <div className="w-6 h-6 rounded-full bg-[#2563EB] text-[#1A1A1D] flex items-center justify-center shrink-0">
                     <Check className="w-3.5 h-3.5" />
                   </div>
-                  <div className="flex-1 border-t-2 border-dotted border-[#E8723E]/70" />
+                  <div className="flex-1 border-t-2 border-dotted border-[#2563EB]/70" />
                   <div className="w-6 h-6 rounded-full bg-[#1A1A1D] text-white flex items-center justify-center shrink-0">
                     <Check className="w-3.5 h-3.5" />
                   </div>
@@ -833,8 +847,8 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                     {/* Mini App Header */}
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <div className="w-7 h-7 rounded-full bg-[#FFF1ED] border border-[#FFDAD0] flex items-center justify-center">
-                          <Truck className="w-3.5 h-3.5 text-[#C2410C]" />
+                        <div className="w-7 h-7 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center">
+                          <Truck className="w-3.5 h-3.5 text-[#1D4ED8]" />
                         </div>
                         <div className="leading-tight">
                           <span className="text-[9px] text-zinc-500 font-semibold block">{tr('Delivery Hub', 'مركز التوصيل', 'Центр доставки')}</span>
@@ -843,7 +857,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                       </div>
                       <a
                         href="/mobile/"
-                        className="px-2.5 py-1 rounded-full bg-[#1A1A1D] text-white text-[9px] font-bold hover:bg-[#C2410C] transition-colors"
+                        className="px-2.5 py-1 rounded-full bg-[#1A1A1D] text-white text-[9px] font-bold hover:bg-[#1D4ED8] transition-colors"
                       >
                         {tr('App ↗', 'التطبيق ↗', 'Прил. ↗')}
                       </a>
@@ -854,11 +868,11 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                       <button
                         type="button"
                         onClick={() => setGuestModalOpen(true)}
-                        className="bg-white rounded-2xl p-2.5 border border-zinc-200/80 text-start hover:border-[#E8723E] transition-all cursor-pointer group/tile overflow-hidden shadow-2xs hover:shadow-xs"
+                        className="bg-white rounded-2xl p-2.5 border border-zinc-200/80 text-start hover:border-[#2563EB] transition-all cursor-pointer group/tile overflow-hidden shadow-2xs hover:shadow-xs"
                       >
                         <div className="relative w-full h-12 rounded-xl overflow-hidden mb-1.5 bg-zinc-950 border border-zinc-200/70">
                           <video
-                            src={heroVideoSrc || heroVideo}
+                            src="/usend-hero.mp4"
                             autoPlay
                             loop
                             muted
@@ -868,7 +882,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                             className="w-full h-full object-cover select-none pointer-events-none transition-transform duration-500 group-hover/tile:scale-105"
                           />
                           <span className="absolute top-1 left-1 px-1.5 py-0.5 rounded-full bg-black/60 backdrop-blur-xs text-[8px] font-bold text-white uppercase tracking-wider flex items-center gap-1">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#E8723E] animate-pulse" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#2563EB] animate-pulse" />
                             Live
                           </span>
                         </div>
@@ -880,7 +894,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                           const target = document.getElementById('pricing-calculator') || document.getElementById('solutions');
                           target?.scrollIntoView({ behavior: 'smooth' });
                         }}
-                        className="bg-white rounded-2xl p-2.5 border border-zinc-200/80 text-start hover:border-[#E8723E] transition-all cursor-pointer group/tile overflow-hidden shadow-2xs hover:shadow-xs"
+                        className="bg-white rounded-2xl p-2.5 border border-zinc-200/80 text-start hover:border-[#2563EB] transition-all cursor-pointer group/tile overflow-hidden shadow-2xs hover:shadow-xs"
                       >
                         <div className="relative w-full h-12 rounded-xl overflow-hidden mb-1.5 bg-zinc-100 border border-zinc-200/70">
                           <img 
@@ -899,7 +913,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                         <span className="text-[9px] text-zinc-500 font-semibold block">{tr('Unified Courier Sync', 'مزامنة مباشرة', 'Синхронизация')}</span>
                         <span className="text-[11px] font-extrabold text-[#1A1A1D] truncate block">Aramex • Noon • USend</span>
                       </div>
-                      <span className="px-2 py-0.5 rounded-full bg-[#FFF1ED] text-[#C2410C] text-[9px] font-extrabold shrink-0">
+                      <span className="px-2 py-0.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] text-[9px] font-extrabold shrink-0">
                         {tr('Live', 'مباشر', 'Онлайн')}
                       </span>
                     </div>
@@ -911,7 +925,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
               <div className="hidden lg:flex lg:col-span-4 flex-col justify-between bg-white/95 backdrop-blur-sm border border-zinc-200/80 rounded-[1.8rem] p-5 shadow-[0_18px_45px_rgba(26,26,29,0.06)]">
                 <div className="flex items-center justify-between">
                   <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#1A1A1D]">
-                    <Shield className="w-4 h-4 text-[#C2410C]" />
+                    <Shield className="w-4 h-4 text-[#1D4ED8]" />
                     {tr('Shipment Performance', 'أداء التوصيل', 'Надежность доставки')}
                   </span>
                   <span className="text-[10px] font-bold text-zinc-500">UAE SLA</span>
@@ -933,7 +947,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                     <span className="px-2.5 py-1 rounded-full bg-[#1A1A1D] text-white text-[10px] font-extrabold">Aramex</span>
                     <span className="px-2.5 py-1 rounded-full bg-[#FEEE00] text-[#1A1A1D] text-[10px] font-extrabold">noon RoD</span>
                   </div>
-                  <span className="text-[11px] font-black text-[#C2410C]">15K+ Merchants</span>
+                  <span className="text-[11px] font-black text-[#1D4ED8]">15K+ Merchants</span>
                 </div>
               </div>
             </div>
@@ -1029,7 +1043,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                   logo: (
                     <div className="flex items-center gap-1.5 font-sans select-none shrink-0 text-xl sm:text-2xl">
                       <span className="text-[#1A1A1D] font-black tracking-tight">{isRTL ? 'يو سند' : 'USend'}</span>
-                      <span className="text-[#C2410C] font-black tracking-tight -ml-1">{isRTL ? 'فليت' : 'Fleet'}</span>
+                      <span className="text-[#1D4ED8] font-black tracking-tight -ml-1">{isRTL ? 'فليت' : 'Fleet'}</span>
                     </div>
                   )
                 },
@@ -1037,7 +1051,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                   logo: (
                     <div className="flex flex-col font-sans select-none shrink-0 relative pt-1">
                       <span className="text-[#1A1A1D] font-black text-xl sm:text-2xl tracking-tight leading-none">amazon</span>
-                      <div className="w-16 h-1.5 bg-[#E8723E] rounded-full -mt-0.5 ml-1 self-start"></div>
+                      <div className="w-16 h-1.5 bg-[#2563EB] rounded-full -mt-0.5 ml-1 self-start"></div>
                     </div>
                   )
                 }
@@ -1079,7 +1093,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                   logo: (
                     <div className="flex items-center gap-1.5 font-sans select-none shrink-0 text-xl sm:text-2xl">
                       <span className="text-[#1A1A1D] font-black tracking-tight">{isRTL ? 'يو سند' : 'USend'}</span>
-                      <span className="text-[#C2410C] font-black tracking-tight -ml-1">{isRTL ? 'فليت' : 'Fleet'}</span>
+                      <span className="text-[#1D4ED8] font-black tracking-tight -ml-1">{isRTL ? 'فليت' : 'Fleet'}</span>
                     </div>
                   )
                 },
@@ -1087,7 +1101,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                   logo: (
                     <div className="flex flex-col font-sans select-none shrink-0 relative pt-1">
                       <span className="text-[#1A1A1D] font-black text-xl sm:text-2xl tracking-tight leading-none">amazon</span>
-                      <div className="w-16 h-1.5 bg-[#E8723E] rounded-full -mt-0.5 ml-1 self-start"></div>
+                      <div className="w-16 h-1.5 bg-[#2563EB] rounded-full -mt-0.5 ml-1 self-start"></div>
                     </div>
                   )
                 }
@@ -1129,7 +1143,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                   logo: (
                     <div className="flex items-center gap-1.5 font-sans select-none shrink-0 text-xl sm:text-2xl">
                       <span className="text-[#1A1A1D] font-black tracking-tight">{isRTL ? 'يو سند' : 'USend'}</span>
-                      <span className="text-[#C2410C] font-black tracking-tight -ml-1">{isRTL ? 'فليت' : 'Fleet'}</span>
+                      <span className="text-[#1D4ED8] font-black tracking-tight -ml-1">{isRTL ? 'فليت' : 'Fleet'}</span>
                     </div>
                   )
                 },
@@ -1137,14 +1151,14 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                   logo: (
                     <div className="flex flex-col font-sans select-none shrink-0 relative pt-1">
                       <span className="text-[#1A1A1D] font-black text-xl sm:text-2xl tracking-tight leading-none">amazon</span>
-                      <div className="w-16 h-1.5 bg-[#E8723E] rounded-full -mt-0.5 ml-1 self-start"></div>
+                      <div className="w-16 h-1.5 bg-[#2563EB] rounded-full -mt-0.5 ml-1 self-start"></div>
                     </div>
                   )
                 }
               ]).map((logoItem, idx) => (
                 <div 
                   key={idx} 
-                  className="select-none shrink-0 rounded-2xl bg-white border border-zinc-200/80 hover:border-[#E8723E]/50 shadow-2xs hover:shadow-md transition-transform duration-300 hover:-translate-y-0.5 cursor-pointer px-8 sm:px-10 py-4 sm:py-5 flex items-center justify-center"
+                  className="select-none shrink-0 rounded-2xl bg-white border border-zinc-200/80 hover:border-[#2563EB]/50 shadow-2xs hover:shadow-md transition-transform duration-300 hover:-translate-y-0.5 cursor-pointer px-8 sm:px-10 py-4 sm:py-5 flex items-center justify-center"
                 >
                   {logoItem.logo}
                 </div>
@@ -1156,14 +1170,14 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
         {/* Guest Order Wizard Styled for Studio Theme */}
         <div className="w-full bg-[#FAF9F6] pt-14 pb-16 sm:py-20 px-1 sm:px-4 md:px-6 relative z-20 border-b border-zinc-200/70 order-3" id="order-wizard">
           {/* Warm Studio Peach Halo */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[340px] bg-[#FFE8DF]/65 rounded-full blur-[120px] pointer-events-none"></div>
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[620px] h-[340px] bg-[#DBEAFE]/65 rounded-full blur-[120px] pointer-events-none"></div>
           
           <div className="max-w-5xl mx-auto flex flex-col items-center relative z-10">
             
             {/* Header Block */}
             <div className="text-center space-y-3.5 max-w-2xl mb-10 sm:mb-12">
-              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#FFF1ED] border border-[#FFDAD0] text-[#C2410C] text-[11px] font-black uppercase tracking-widest">
-                <Zap className="w-3.5 h-3.5 text-[#E8723E]" />
+              <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] text-[11px] font-black uppercase tracking-widest">
+                <Zap className="w-3.5 h-3.5 text-[#2563EB]" />
                 {tr('Instant Checkout Flow', 'شحن فوري بدون حساب', 'Быстрое оформление без регистрации')}
               </span>
               <h2 className="text-3xl md:text-[2.6rem] font-extrabold tracking-tight text-[#1A1A1D] leading-tight">
@@ -1176,11 +1190,11 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
             
             {/* Clean Studio Card Container for OrderWizard */}
             <div className="w-full bg-white border border-zinc-200/85 rounded-[2.2rem] shadow-[0_24px_60px_rgba(26,26,29,0.06)] overflow-hidden relative">
-              <div className="h-1.5 w-full bg-gradient-to-r from-[#1A1A1D] via-[#E8723E] to-[#FEF08A]" />
+              <div className="h-1.5 w-full bg-gradient-to-r from-[#1A1A1D] via-[#2563EB] to-[#FEF08A]" />
               <div className="p-4 sm:p-6 md:p-10">
                 <React.Suspense fallback={
                   <div className="w-full py-16 flex flex-col items-center justify-center space-y-4">
-                    <Loader2 className="w-8 h-8 animate-spin text-[#E8723E]" />
+                    <Loader2 className="w-8 h-8 animate-spin text-[#2563EB]" />
                     <span className="text-xs font-bold text-zinc-600">{tr('Loading Shipping Gateway...', 'جاري تحميل بوابة الشحن...', 'Загрузка шлюза доставки...')}</span>
                   </div>
                 }>
@@ -1204,19 +1218,19 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
       {/* TIMELINE SECTION - Studio Metrics Strip */}
       <section className="w-full bg-[#FAF9F6] py-14 sm:py-16 px-4 md:px-8 border-b border-zinc-200/70 relative z-10">
         <div className="max-w-7xl mx-auto">
-          <p className="text-[11px] font-black uppercase text-[#C2410C] tracking-[0.2em] text-center mb-10 sm:mb-12">
+          <p className="text-[11px] font-black uppercase text-[#1D4ED8] tracking-[0.2em] text-center mb-10 sm:mb-12">
             {tr('TAILORED SOLUTIONS FOR YOUR BUSINESS REQUIREMENTS', 'حلول مخصصة لمتطلبات عملك', 'ИНДИВИДУАЛЬНЫЕ РЕШЕНИЯ ДЛЯ ВАШЕГО БИЗНЕСА')}
           </p>
           
           {/* Horizontal Timeline */}
           <div className="relative max-w-5xl mx-auto">
             {/* Horizontal dotted connecting track */}
-            <div className="hidden md:block absolute top-[18px] left-[12%] right-[12%] border-t-2 border-dotted border-[#E8723E]/60 z-0"></div>
+            <div className="hidden md:block absolute top-[18px] left-[12%] right-[12%] border-t-2 border-dotted border-[#2563EB]/60 z-0"></div>
             
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8 relative z-10">
               {/* Node 1 */}
               <div className="flex flex-col items-center text-center space-y-3 bg-white/80 md:bg-transparent p-4 md:p-0 rounded-2xl border border-zinc-200/70 md:border-none">
-                <div className="w-9 h-9 rounded-full bg-white border-2 border-[#E8723E] shadow-xs flex items-center justify-center z-10">
+                <div className="w-9 h-9 rounded-full bg-white border-2 border-[#2563EB] shadow-xs flex items-center justify-center z-10">
                   <span className="w-2.5 h-2.5 bg-[#1A1A1D] rounded-full"></span>
                 </div>
                 <div className="space-y-1">
@@ -1228,7 +1242,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
 
               {/* Node 2 */}
               <div className="flex flex-col items-center text-center space-y-3 bg-white/80 md:bg-transparent p-4 md:p-0 rounded-2xl border border-zinc-200/70 md:border-none">
-                <div className="w-9 h-9 rounded-full bg-white border-2 border-[#E8723E] shadow-xs flex items-center justify-center z-10">
+                <div className="w-9 h-9 rounded-full bg-white border-2 border-[#2563EB] shadow-xs flex items-center justify-center z-10">
                   <span className="w-2.5 h-2.5 bg-[#1A1A1D] rounded-full"></span>
                 </div>
                 <div className="space-y-1">
@@ -1240,7 +1254,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
 
               {/* Node 3 */}
               <div className="flex flex-col items-center text-center space-y-3 bg-white/80 md:bg-transparent p-4 md:p-0 rounded-2xl border border-zinc-200/70 md:border-none">
-                <div className="w-9 h-9 rounded-full bg-white border-2 border-[#E8723E] shadow-xs flex items-center justify-center z-10">
+                <div className="w-9 h-9 rounded-full bg-white border-2 border-[#2563EB] shadow-xs flex items-center justify-center z-10">
                   <span className="w-2.5 h-2.5 bg-[#1A1A1D] rounded-full"></span>
                 </div>
                 <div className="space-y-1">
@@ -1252,7 +1266,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
 
               {/* Node 4 */}
               <div className="flex flex-col items-center text-center space-y-3 bg-white/80 md:bg-transparent p-4 md:p-0 rounded-2xl border border-zinc-200/70 md:border-none">
-                <div className="w-9 h-9 rounded-full bg-white border-2 border-[#E8723E] shadow-xs flex items-center justify-center z-10">
+                <div className="w-9 h-9 rounded-full bg-white border-2 border-[#2563EB] shadow-xs flex items-center justify-center z-10">
                   <span className="w-2.5 h-2.5 bg-[#1A1A1D] rounded-full"></span>
                 </div>
                 <div className="space-y-1">
@@ -1273,7 +1287,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
           {/* Header row */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-3 text-start">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FFF1ED] border border-[#FFDAD0] text-[#C2410C] text-[10px] font-black uppercase tracking-widest">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] text-[10px] font-black uppercase tracking-widest">
                 {content.servicesBadge}
               </span>
               <h2 className="text-3xl md:text-[2.6rem] font-extrabold text-[#1A1A1D] tracking-tight leading-tight font-sans">
@@ -1286,7 +1300,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                 className="px-6 py-3 bg-[#1A1A1D] hover:bg-[#2A2A2E] text-white rounded-full font-bold text-xs uppercase tracking-wider flex items-center gap-2 transition-colors shadow-md cursor-pointer"
               >
                 <span>{tr('All Services', 'جميع الخدمات', 'Все услуги')}</span>
-                <ArrowRight className={`w-3.5 h-3.5 text-[#FDBA74] ${isRTL ? 'rotate-180' : ''}`} />
+                <ArrowRight className={`w-3.5 h-3.5 text-[#93C5FD] ${isRTL ? 'rotate-180' : ''}`} />
               </button>
             </div>
           </div>
@@ -1298,13 +1312,13 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
             <TiltCard 
               maxTilt={6}
               scale={1.02}
-              spotlightColor="rgba(232, 114, 62, 0.14)"
+              spotlightColor="rgba(37, 99, 235, 0.14)"
               onClick={() => document.getElementById('order-wizard')?.scrollIntoView({ behavior: 'smooth' })}
-              className="relative p-[2px] rounded-[1.4rem] sm:rounded-[2.1rem] bg-gradient-to-br from-[#E8723E] via-[#FDBA74] to-[#1A1A1D] shadow-sm hover:shadow-xl transition-shadow duration-300 group cursor-pointer"
+              className="relative p-[2px] rounded-[1.4rem] sm:rounded-[2.1rem] bg-gradient-to-br from-[#2563EB] via-[#93C5FD] to-[#1A1A1D] shadow-sm hover:shadow-xl transition-shadow duration-300 group cursor-pointer"
             >
-              <div className="relative bg-gradient-to-br from-[#FFF8F5] via-white to-[#FEF9C3]/35 rounded-[1.3rem] sm:rounded-[2rem] p-3.5 sm:p-6 md:p-8 flex flex-col justify-between min-h-[225px] sm:min-h-[275px] md:h-[300px] overflow-hidden text-start">
+              <div className="relative bg-gradient-to-br from-[#F8FAFF] via-white to-[#FEF9C3]/35 rounded-[1.3rem] sm:rounded-[2rem] p-3.5 sm:p-6 md:p-8 flex flex-col justify-between min-h-[225px] sm:min-h-[275px] md:h-[300px] overflow-hidden text-start">
                 <div className="relative z-10 flex items-center justify-between gap-1.5">
-                  <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-2xl bg-[#FFF1ED] text-[#C2410C] group-hover:bg-[#1A1A1D] group-hover:text-white border border-[#FFDAD0] flex items-center justify-center shrink-0 transition-colors duration-300 shadow-2xs">
+                  <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-2xl bg-[#EFF6FF] text-[#1D4ED8] group-hover:bg-[#1A1A1D] group-hover:text-white border border-[#BFDBFE] flex items-center justify-center shrink-0 transition-colors duration-300 shadow-2xs">
                     <Truck className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
                   <div className="flex flex-wrap items-center gap-1 sm:gap-2 justify-end">
@@ -1331,7 +1345,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                 <div className="relative z-10 pt-2 sm:pt-4">
                   <button className="px-3 sm:px-4.5 py-1.5 sm:py-2 bg-[#1A1A1D] text-white hover:bg-[#2A2A2E] rounded-full font-bold text-[9px] sm:text-[10px] uppercase tracking-wider flex items-center gap-1 sm:gap-1.5 transition-transform cursor-pointer">
                     <span>{tr('Ship Now', 'احجز الآن', 'Отправить сейчас')}</span>
-                    <ArrowRight className={`w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#FDBA74] transition-transform duration-300 ${isRTL ? 'rotate-180 group-hover:-translate-x-1' : 'group-hover:translate-x-1'}`} />
+                    <ArrowRight className={`w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#93C5FD] transition-transform duration-300 ${isRTL ? 'rotate-180 group-hover:-translate-x-1' : 'group-hover:translate-x-1'}`} />
                   </button>
                 </div>
               </div>
@@ -1341,12 +1355,12 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
             <TiltCard 
               maxTilt={6}
               scale={1.02}
-              spotlightColor="rgba(232, 114, 62, 0.1)"
+              spotlightColor="rgba(37, 99, 235, 0.1)"
               onClick={() => document.getElementById('order-wizard')?.scrollIntoView({ behavior: 'smooth' })}
-              className="group relative bg-white border border-zinc-200/85 hover:border-[#E8723E]/60 rounded-[1.4rem] sm:rounded-[2rem] p-3.5 sm:p-6 md:p-8 flex flex-col justify-between min-h-[225px] sm:min-h-[275px] md:h-[300px] shadow-2xs sm:shadow-sm hover:shadow-xl transition-shadow duration-300 overflow-hidden text-start cursor-pointer"
+              className="group relative bg-white border border-zinc-200/85 hover:border-[#2563EB]/60 rounded-[1.4rem] sm:rounded-[2rem] p-3.5 sm:p-6 md:p-8 flex flex-col justify-between min-h-[225px] sm:min-h-[275px] md:h-[300px] shadow-2xs sm:shadow-sm hover:shadow-xl transition-shadow duration-300 overflow-hidden text-start cursor-pointer"
             >
               <div className="relative z-10 flex items-center justify-between gap-1.5">
-                <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-2xl bg-[#FFF1ED] text-[#C2410C] group-hover:bg-[#1A1A1D] group-hover:text-white border border-[#FFDAD0] flex items-center justify-center shrink-0 transition-colors duration-300 shadow-2xs">
+                <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-2xl bg-[#EFF6FF] text-[#1D4ED8] group-hover:bg-[#1A1A1D] group-hover:text-white border border-[#BFDBFE] flex items-center justify-center shrink-0 transition-colors duration-300 shadow-2xs">
                   <Zap className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
                 <span className="px-2.5 py-0.5 sm:px-3.5 sm:py-1 rounded-full bg-[#FAF9F6] border border-zinc-200/80 text-zinc-700 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider">
@@ -1377,12 +1391,12 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
             <TiltCard 
               maxTilt={6}
               scale={1.02}
-              spotlightColor="rgba(232, 114, 62, 0.1)"
+              spotlightColor="rgba(37, 99, 235, 0.1)"
               onClick={() => document.getElementById('order-wizard')?.scrollIntoView({ behavior: 'smooth' })}
-              className="group relative bg-white border border-zinc-200/85 hover:border-[#E8723E]/60 rounded-[1.4rem] sm:rounded-[2rem] p-3.5 sm:p-6 md:p-8 flex flex-col justify-between min-h-[225px] sm:min-h-[275px] md:h-[300px] shadow-2xs sm:shadow-sm hover:shadow-xl transition-shadow duration-300 overflow-hidden text-start cursor-pointer"
+              className="group relative bg-white border border-zinc-200/85 hover:border-[#2563EB]/60 rounded-[1.4rem] sm:rounded-[2rem] p-3.5 sm:p-6 md:p-8 flex flex-col justify-between min-h-[225px] sm:min-h-[275px] md:h-[300px] shadow-2xs sm:shadow-sm hover:shadow-xl transition-shadow duration-300 overflow-hidden text-start cursor-pointer"
             >
               <div className="relative z-10 flex items-center justify-between gap-1.5">
-                <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-2xl bg-[#FFF1ED] text-[#C2410C] group-hover:bg-[#1A1A1D] group-hover:text-white border border-[#FFDAD0] flex items-center justify-center shrink-0 transition-colors duration-300 shadow-2xs">
+                <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-2xl bg-[#EFF6FF] text-[#1D4ED8] group-hover:bg-[#1A1A1D] group-hover:text-white border border-[#BFDBFE] flex items-center justify-center shrink-0 transition-colors duration-300 shadow-2xs">
                   <Building className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
                 <span className="px-2.5 py-0.5 sm:px-3.5 sm:py-1 rounded-full bg-[#FAF9F6] border border-zinc-200/80 text-zinc-700 text-[9px] sm:text-[10px] font-bold uppercase tracking-wider">
@@ -1413,12 +1427,12 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
             <TiltCard 
               maxTilt={6}
               scale={1.02}
-              spotlightColor="rgba(232, 114, 62, 0.1)"
+              spotlightColor="rgba(37, 99, 235, 0.1)"
               onClick={() => document.getElementById('order-wizard')?.scrollIntoView({ behavior: 'smooth' })}
-              className="group relative bg-white border border-zinc-200/85 hover:border-[#E8723E]/60 rounded-[1.4rem] sm:rounded-[2rem] p-3.5 sm:p-6 md:p-8 flex flex-col justify-between min-h-[225px] sm:min-h-[275px] md:h-[300px] shadow-2xs sm:shadow-sm hover:shadow-xl transition-shadow duration-300 overflow-hidden text-start cursor-pointer"
+              className="group relative bg-white border border-zinc-200/85 hover:border-[#2563EB]/60 rounded-[1.4rem] sm:rounded-[2rem] p-3.5 sm:p-6 md:p-8 flex flex-col justify-between min-h-[225px] sm:min-h-[275px] md:h-[300px] shadow-2xs sm:shadow-sm hover:shadow-xl transition-shadow duration-300 overflow-hidden text-start cursor-pointer"
             >
               <div className="relative z-10 flex items-center justify-between gap-1.5">
-                <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-2xl bg-[#FFF1ED] text-[#C2410C] group-hover:bg-[#1A1A1D] group-hover:text-white border border-[#FFDAD0] flex items-center justify-center shrink-0 transition-colors duration-300 shadow-2xs">
+                <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-2xl bg-[#EFF6FF] text-[#1D4ED8] group-hover:bg-[#1A1A1D] group-hover:text-white border border-[#BFDBFE] flex items-center justify-center shrink-0 transition-colors duration-300 shadow-2xs">
                   <Globe2 className="w-4 h-4 sm:w-5 sm:h-5" />
                 </div>
                 <span className="px-2.5 py-0.5 sm:px-3.5 sm:py-1 rounded-full bg-[#FEF9C3] border border-amber-200 text-[#1A1A1D] text-[9px] sm:text-[10px] font-black uppercase tracking-wider">
@@ -1449,7 +1463,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
           {/* "Everything You Need in One App" — Dual Obsidian + Light Studio Ecosystem Showcase */}
           <div className="pt-8 space-y-6">
             <div className="text-center space-y-2 max-w-2xl mx-auto">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FFF1ED] border border-[#FFDAD0] text-[#C2410C] text-[10px] font-black uppercase tracking-widest">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] text-[10px] font-black uppercase tracking-widest">
                 {content.portalsBadge}
               </span>
               <h3 className="text-2xl sm:text-3xl font-extrabold text-[#1A1A1D] tracking-tight">
@@ -1465,10 +1479,10 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
               <div className="rounded-[2rem] bg-[#1A1A1D] text-white p-6 sm:p-8 border border-white/10 shadow-[0_20px_50px_rgba(26,26,29,0.16)] flex flex-col justify-between text-start space-y-6">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="px-3 py-1 rounded-full bg-white/10 text-[#FDBA74] text-[10px] font-black uppercase tracking-wider">
+                    <span className="px-3 py-1 rounded-full bg-white/10 text-[#93C5FD] text-[10px] font-black uppercase tracking-wider">
                       {tr('Tracking & Merchant Hub', 'بوابة التاجر والتتبع', 'Аналитика и трекинг')}
                     </span>
-                    <Building className="w-5 h-5 text-[#E8723E]" />
+                    <Building className="w-5 h-5 text-[#2563EB]" />
                   </div>
                   <h4 className="text-xl sm:text-2xl font-extrabold text-white">{content.portalBusinessTitle}</h4>
                   <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">{content.portalBusinessDesc}</p>
@@ -1478,13 +1492,13 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                 <div className="rounded-2xl bg-white/[0.06] border border-white/10 p-4 space-y-3">
                   <div className="flex items-center justify-between text-xs">
                     <span className="font-bold text-zinc-200">{tr('Unified COD & Waybill Sync', 'مزامنة التحصيل والبوليصة', 'Синхронизация заказов')}</span>
-                    <span className="px-2 py-0.5 rounded-full bg-[#C2410C] text-white text-[10px] font-bold">
+                    <span className="px-2 py-0.5 rounded-full bg-[#1D4ED8] text-white text-[10px] font-bold">
                       {tr('Transit', 'قيد التوصيل', 'В пути')}
                     </span>
                   </div>
                   <div className="flex items-center gap-2 text-[11px] text-zinc-300">
                     <span>Dubai Hub</span>
-                    <span className="flex-1 border-t border-dotted border-[#E8723E]" />
+                    <span className="flex-1 border-t border-dotted border-[#2563EB]" />
                     <span>Abu Dhabi • T+1 COD</span>
                   </div>
                 </div>
@@ -1493,22 +1507,22 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                   <button
                     type="button"
                     onClick={() => { setLoginRole('merchant'); setLoginModalOpen(true); }}
-                    className="px-5 py-2.5 rounded-full bg-white hover:bg-[#FFF1ED] text-[#1A1A1D] text-xs font-extrabold flex items-center gap-2 cursor-pointer transition-colors"
+                    className="px-5 py-2.5 rounded-full bg-white hover:bg-[#EFF6FF] text-[#1A1A1D] text-xs font-extrabold flex items-center gap-2 cursor-pointer transition-colors"
                   >
                     <span>{content.portalBusinessBtn}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#C2410C] rtl:-scale-x-100" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#1D4ED8] rtl:-scale-x-100" />
                   </button>
                 </div>
               </div>
 
               {/* Warm Studio Light Card */}
-              <div className="rounded-[2rem] bg-gradient-to-br from-[#FFF8F5] via-white to-[#FEF9C3]/40 text-[#1A1A1D] p-6 sm:p-8 border border-zinc-200/85 shadow-sm flex flex-col justify-between text-start space-y-6">
+              <div className="rounded-[2rem] bg-gradient-to-br from-[#F8FAFF] via-white to-[#FEF9C3]/40 text-[#1A1A1D] p-6 sm:p-8 border border-zinc-200/85 shadow-sm flex flex-col justify-between text-start space-y-6">
                 <div className="space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="px-3 py-1 rounded-full bg-[#FFF1ED] border border-[#FFDAD0] text-[#C2410C] text-[10px] font-black uppercase tracking-wider">
+                    <span className="px-3 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] text-[10px] font-black uppercase tracking-wider">
                       {tr('Customer & Mobile App', 'تطبيق وبوابة العملاء', 'Приложение и портал')}
                     </span>
-                    <Smartphone className="w-5 h-5 text-[#C2410C]" />
+                    <Smartphone className="w-5 h-5 text-[#1D4ED8]" />
                   </div>
                   <h4 className="text-xl sm:text-2xl font-extrabold text-[#1A1A1D]">{content.portalPersonalTitle}</h4>
                   <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">{content.portalPersonalDesc}</p>
@@ -1530,11 +1544,11 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                     className="px-5 py-2.5 rounded-full bg-[#1A1A1D] hover:bg-[#2A2A2E] text-white text-xs font-extrabold flex items-center gap-2 cursor-pointer transition-colors"
                   >
                     <span>{content.portalPersonalBtn}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[#FDBA74] rtl:-scale-x-100" />
+                    <ArrowUpRight className="w-3.5 h-3.5 text-[#93C5FD] rtl:-scale-x-100" />
                   </button>
                   <a
                     href="/mobile/"
-                    className="px-5 py-2.5 rounded-full bg-white hover:bg-[#FFF1ED] text-[#1A1A1D] border border-zinc-200 text-xs font-extrabold flex items-center gap-2 transition-colors"
+                    className="px-5 py-2.5 rounded-full bg-white hover:bg-[#EFF6FF] text-[#1A1A1D] border border-zinc-200 text-xs font-extrabold flex items-center gap-2 transition-colors"
                   >
                     <span>{tr('Open Mobile App', 'تطبيق الجوال', 'Мобильное приложение')}</span>
                   </a>
@@ -1555,7 +1569,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#1A1A1D] via-[#1A1A1D]/75 to-transparent pointer-events-none"></div>
             <div className="relative z-10 p-8 sm:p-10 md:p-14 w-full text-start">
-              <span className="inline-block px-3 py-1 rounded-full bg-[#C2410C] text-white text-[10px] font-black uppercase tracking-wider mb-3">
+              <span className="inline-block px-3 py-1 rounded-full bg-[#1D4ED8] text-white text-[10px] font-black uppercase tracking-wider mb-3">
                 {tr('Instant Dispatch', 'شحن فوري', 'Мгновенная отправка')}
               </span>
               <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight text-white font-sans leading-tight mb-3">
@@ -1567,10 +1581,10 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
               
               <button 
                 type="button"
-                className="px-7 py-3.5 bg-white hover:bg-[#FFF1ED] text-[#1A1A1D] rounded-full font-extrabold text-xs uppercase tracking-wider flex items-center gap-2 transition-colors shadow-xl cursor-pointer"
+                className="px-7 py-3.5 bg-white hover:bg-[#EFF6FF] text-[#1A1A1D] rounded-full font-extrabold text-xs uppercase tracking-wider flex items-center gap-2 transition-colors shadow-xl cursor-pointer"
               >
                 <span>{tr('Calculate Courier Rate', 'احسب سعر الشحنة', 'Рассчитать тариф курьера')}</span>
-                <ArrowRight className={`w-4 h-4 text-[#C2410C] ${isRTL ? 'rotate-180' : ''}`} />
+                <ArrowRight className={`w-4 h-4 text-[#1D4ED8] ${isRTL ? 'rotate-180' : ''}`} />
               </button>
             </div>
           </div>
@@ -1584,7 +1598,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
             
             {/* Left Column: text content */}
             <div className="lg:col-span-6 text-start space-y-7">
-              <span className="inline-block px-3.5 py-1 rounded-full bg-[#FFF1ED] border border-[#FFDAD0] text-[11px] font-black uppercase text-[#C2410C] tracking-wider">
+              <span className="inline-block px-3.5 py-1 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[11px] font-black uppercase text-[#1D4ED8] tracking-wider">
                 {content.aboutUsCaption}
               </span>
               <h2 className="text-3xl md:text-[2.5rem] font-extrabold text-[#1A1A1D] tracking-tight leading-tight font-sans">
@@ -1597,7 +1611,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
               {/* 2x2 Feature Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
                 <div className="flex gap-3.5 p-3.5 rounded-2xl bg-[#FAF9F6] border border-zinc-200/70">
-                  <div className="w-10 h-10 rounded-full bg-[#FFF1ED] text-[#C2410C] border border-[#FFDAD0] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] flex items-center justify-center shrink-0">
                     <Zap className="w-5 h-5" />
                   </div>
                   <div>
@@ -1607,7 +1621,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                 </div>
 
                 <div className="flex gap-3.5 p-3.5 rounded-2xl bg-[#FAF9F6] border border-zinc-200/70">
-                  <div className="w-10 h-10 rounded-full bg-[#FFF1ED] text-[#C2410C] border border-[#FFDAD0] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] flex items-center justify-center shrink-0">
                     <Shield className="w-5 h-5" />
                   </div>
                   <div>
@@ -1617,7 +1631,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                 </div>
 
                 <div className="flex gap-3.5 p-3.5 rounded-2xl bg-[#FAF9F6] border border-zinc-200/70">
-                  <div className="w-10 h-10 rounded-full bg-[#FFF1ED] text-[#C2410C] border border-[#FFDAD0] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] flex items-center justify-center shrink-0">
                     <Globe2 className="w-5 h-5" />
                   </div>
                   <div>
@@ -1627,7 +1641,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                 </div>
 
                 <div className="flex gap-3.5 p-3.5 rounded-2xl bg-[#FAF9F6] border border-zinc-200/70">
-                  <div className="w-10 h-10 rounded-full bg-[#FFF1ED] text-[#C2410C] border border-[#FFDAD0] flex items-center justify-center shrink-0">
+                  <div className="w-10 h-10 rounded-full bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] flex items-center justify-center shrink-0">
                     <Award className="w-5 h-5" />
                   </div>
                   <div>
@@ -1643,7 +1657,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                   className="px-7 py-3.5 bg-[#1A1A1D] hover:bg-[#2A2A2E] text-white rounded-full font-bold text-xs uppercase tracking-wider flex items-center gap-2 transition-colors shadow-md cursor-pointer"
                 >
                   <span>Explore Our Platform</span>
-                  <ArrowRight className={`w-4 h-4 text-[#FDBA74] ${isRTL ? 'rotate-180' : ''}`} />
+                  <ArrowRight className={`w-4 h-4 text-[#93C5FD] ${isRTL ? 'rotate-180' : ''}`} />
                 </button>
               </div>
             </div>
@@ -1667,12 +1681,12 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
       {/* SOLUTIONS/ESTIMATOR SECTION - Warm Studio Theme */}
       <section id="pricing-calculator" className="w-full py-20 sm:py-24 bg-[#FAF9F6] text-[#1A1A1D] relative overflow-hidden border-t border-zinc-200/70">
         {/* Ambient Studio Pastels */}
-        <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#FFE4E1]/55 rounded-full blur-[100px] pointer-events-none" />
+        <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#DBEAFE]/55 rounded-full blur-[100px] pointer-events-none" />
         <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-[#FEF9C3]/55 rounded-full blur-[100px] pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 md:px-8 space-y-10 relative z-10 text-center">
           <div className="space-y-4">
-            <span className="px-4.5 py-1.5 rounded-full bg-[#FFF1ED] border border-[#FFDAD0] text-[#C2410C] text-[11px] font-black uppercase tracking-widest inline-block">
+            <span className="px-4.5 py-1.5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] text-[11px] font-black uppercase tracking-widest inline-block">
               {content.estimatorBadge}
             </span>
             <h2 className="text-3xl md:text-[2.60rem] font-extrabold tracking-tight max-w-2xl mx-auto leading-tight text-[#1A1A1D]">
@@ -1690,7 +1704,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                 <select 
                   value={estSource}
                   onChange={(e) => setEstSource(e.target.value)}
-                  className="w-full h-12 bg-[#FAF9F6] border border-zinc-200 rounded-xl px-4 text-xs font-semibold text-[#1A1A1D] focus:border-[#E8723E] focus:ring-2 focus:ring-[#E8723E]/15 outline-none transition-all cursor-pointer"
+                  className="w-full h-12 bg-[#FAF9F6] border border-zinc-200 rounded-xl px-4 text-xs font-semibold text-[#1A1A1D] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 outline-none transition-all cursor-pointer"
                 >
                   <option value="DXB" className="bg-white text-[#1A1A1D]">Dubai Hub (DXB)</option>
                   <option value="AUH" className="bg-white text-[#1A1A1D]">Abu Dhabi Terminal (AUH)</option>
@@ -1708,7 +1722,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                 <select 
                   value={estTarget}
                   onChange={(e) => setEstTarget(e.target.value)}
-                  className="w-full h-12 bg-[#FAF9F6] border border-zinc-200 rounded-xl px-4 text-xs font-semibold text-[#1A1A1D] focus:border-[#E8723E] focus:ring-2 focus:ring-[#E8723E]/15 outline-none transition-all cursor-pointer"
+                  className="w-full h-12 bg-[#FAF9F6] border border-zinc-200 rounded-xl px-4 text-xs font-semibold text-[#1A1A1D] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 outline-none transition-all cursor-pointer"
                 >
                   <option value="DXB" className="bg-white text-[#1A1A1D]">Dubai Hub (DXB)</option>
                   <option value="AUH" className="bg-white text-[#1A1A1D]">Abu Dhabi Terminal (AUH)</option>
@@ -1731,7 +1745,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                   step="0.5"
                   value={estWeight}
                   onChange={(e) => setEstWeight(Number(e.target.value))}
-                  className="w-full h-12 bg-[#FAF9F6] border border-zinc-200 rounded-xl px-4 text-xs font-semibold text-[#1A1A1D] focus:border-[#E8723E] focus:ring-2 focus:ring-[#E8723E]/15 outline-none transition-all"
+                  className="w-full h-12 bg-[#FAF9F6] border border-zinc-200 rounded-xl px-4 text-xs font-semibold text-[#1A1A1D] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 outline-none transition-all"
                 />
               </div>
               <div>
@@ -1741,7 +1755,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                   min="5"
                   value={estWidth}
                   onChange={(e) => setEstWidth(Number(e.target.value))}
-                  className="w-full h-12 bg-[#FAF9F6] border border-zinc-200 rounded-xl px-4 text-xs font-semibold text-[#1A1A1D] focus:border-[#E8723E] focus:ring-2 focus:ring-[#E8723E]/15 outline-none transition-all"
+                  className="w-full h-12 bg-[#FAF9F6] border border-zinc-200 rounded-xl px-4 text-xs font-semibold text-[#1A1A1D] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 outline-none transition-all"
                 />
               </div>
               <div>
@@ -1751,7 +1765,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                   min="5"
                   value={estLength}
                   onChange={(e) => setEstLength(Number(e.target.value))}
-                  className="w-full h-12 bg-[#FAF9F6] border border-zinc-200 rounded-xl px-4 text-xs font-semibold text-[#1A1A1D] focus:border-[#E8723E] focus:ring-2 focus:ring-[#E8723E]/15 outline-none transition-all"
+                  className="w-full h-12 bg-[#FAF9F6] border border-zinc-200 rounded-xl px-4 text-xs font-semibold text-[#1A1A1D] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 outline-none transition-all"
                 />
               </div>
               <div>
@@ -1761,31 +1775,31 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                   min="5"
                   value={estHeight}
                   onChange={(e) => setEstHeight(Number(e.target.value))}
-                  className="w-full h-12 bg-[#FAF9F6] border border-zinc-200 rounded-xl px-4 text-xs font-semibold text-[#1A1A1D] focus:border-[#E8723E] focus:ring-2 focus:ring-[#E8723E]/15 outline-none transition-all"
+                  className="w-full h-12 bg-[#FAF9F6] border border-zinc-200 rounded-xl px-4 text-xs font-semibold text-[#1A1A1D] focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/15 outline-none transition-all"
                 />
               </div>
             </div>
 
             {/* Options: Priority Express (PPX) */}
             <div className="mt-5 pt-5 border-t border-zinc-200/80 flex flex-wrap items-center justify-between gap-3">
-              <label className="flex items-center gap-2.5 cursor-pointer bg-[#FFF8F5] hover:bg-[#FFF1ED] px-3.5 py-2 rounded-xl border border-[#FFDAD0] transition-colors select-none">
+              <label className="flex items-center gap-2.5 cursor-pointer bg-[#F8FAFF] hover:bg-[#EFF6FF] px-3.5 py-2 rounded-xl border border-[#BFDBFE] transition-colors select-none">
                 <input
                   type="checkbox"
                   checked={estIsExpress}
                   onChange={(e) => setEstIsExpress(e.target.checked)}
-                  className="w-4 h-4 rounded accent-[#C2410C]"
+                  className="w-4 h-4 rounded accent-[#1D4ED8]"
                 />
                 <span className="text-xs font-bold text-[#1A1A1D]">
                   ⚡ {isRTL ? 'أولوية التوصيل السريع (PPX)' : 'Priority Express (PPX)'}
                 </span>
-                <span className="text-[10px] text-[#C2410C] font-bold bg-[#FFF1ED] px-2 py-0.5 rounded-full border border-[#FFDAD0]">
+                <span className="text-[10px] text-[#1D4ED8] font-bold bg-[#EFF6FF] px-2 py-0.5 rounded-full border border-[#BFDBFE]">
                   {isRTL ? 'ترقية الأولوية' : '+10.00 AED'}
                 </span>
               </label>
 
               <div className="flex items-center gap-2 text-[11px] text-zinc-600">
                 <span className="flex items-center gap-1.5 text-[#1A1A1D] font-bold">
-                  <Shield className="w-3.5 h-3.5 text-[#C2410C]" /> 5% UAE VAT Inclusive (TRN: {settings?.vatTrnNumber || '100492837200003'})
+                  <Shield className="w-3.5 h-3.5 text-[#1D4ED8]" /> 5% UAE VAT Inclusive (TRN: {settings?.vatTrnNumber || '100492837200003'})
                 </span>
               </div>
             </div>
@@ -1797,7 +1811,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
               <div className="flex items-center gap-2">
                 {user?.role === 'admin' ? (
                   <div className="flex items-center gap-1.5">
-                    <span className="text-[#C2410C] text-[10px] font-bold">👑 Admin View:</span>
+                    <span className="text-[#1D4ED8] text-[10px] font-bold">👑 Admin View:</span>
                     <div className="inline-flex bg-[#FAF9F6] p-0.5 rounded-full border border-zinc-200">
                       <button
                         type="button"
@@ -1820,7 +1834,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                     </div>
                   </div>
                 ) : user?.role === 'merchant' ? (
-                  <span className="text-[#C2410C] font-bold flex items-center gap-1 text-[10px]">
+                  <span className="text-[#1D4ED8] font-bold flex items-center gap-1 text-[10px]">
                     💼 {isRTL ? 'تعرفة شركاء المتاجر المعتمدة' : 'Merchant Partner Contract Tariff'}
                   </span>
                 ) : (
@@ -1994,12 +2008,12 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
             >
               {calculating ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin text-[#FDBA74]" />
+                  <Loader2 className="w-4 h-4 animate-spin text-[#93C5FD]" />
                   <span>Calculating Corridor Tariff...</span>
                 </>
               ) : (
                 <>
-                  <Calculator className="w-4 h-4 text-[#FDBA74]" />
+                  <Calculator className="w-4 h-4 text-[#93C5FD]" />
                   <span>{content.pricingEstimateBtn}</span>
                 </>
               )}
@@ -2014,7 +2028,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                   className="mt-8 pt-8 border-t border-zinc-200/80 space-y-4"
                 >
                   <div className="flex items-center justify-between flex-wrap gap-2">
-                    <span className="text-[11px] font-black uppercase text-[#C2410C] tracking-wider block text-start">
+                    <span className="text-[11px] font-black uppercase text-[#1D4ED8] tracking-wider block text-start">
                       {isRTL ? 'الأسعار الفعلية المعتمدة من إعدادات الإدارة' : 'Calculated Real-Time Rates (Admin Tariff)'}
                     </span>
                     <span className="text-[10px] text-[#1A1A1D] font-bold bg-[#FAF9F6] px-3 py-1 rounded-full border border-zinc-200 flex items-center gap-1.5">
@@ -2039,11 +2053,11 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                           key={idx} 
                           className={`rounded-[1.6rem] p-5 flex flex-col justify-between transition-all ${
                             isFeatured
-                              ? 'bg-gradient-to-b from-[#C2410C] via-[#1A1A1D] to-[#1A1A1D] text-white shadow-[0_18px_40px_rgba(26,26,29,0.18)] border border-[#E8723E]/40'
+                              ? 'bg-gradient-to-b from-[#1D4ED8] via-[#1A1A1D] to-[#1A1A1D] text-white shadow-[0_18px_40px_rgba(26,26,29,0.18)] border border-[#2563EB]/40'
                               : isDimmed 
                               ? 'bg-[#F7F7F9] text-zinc-700 opacity-75 border border-dashed border-zinc-300' 
                               : result.isAvailable === false 
-                              ? 'bg-[#FFF8F5] border border-amber-300 text-[#1A1A1D]' 
+                              ? 'bg-[#F8FAFF] border border-amber-300 text-[#1A1A1D]' 
                               : 'bg-[#FAF9F6] border border-zinc-200/90 text-[#1A1A1D] hover:bg-white shadow-xs'
                           }`}
                         >
@@ -2146,13 +2160,13 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
       {/* ── STUDIO FAQ ACCORDION SECTION ── */}
       <section id="faq" className="w-full py-20 sm:py-28 bg-[#FAF9F6] relative border-t border-zinc-200/70 overflow-hidden z-10">
         {/* Ambient Studio Pastels */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[360px] bg-gradient-to-r from-[#FFE8DF]/55 via-[#FFF8F3]/60 to-[#FEF9C3]/55 blur-[110px] pointer-events-none -z-10" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[750px] h-[360px] bg-gradient-to-r from-[#DBEAFE]/55 via-[#F8FAFC]/60 to-[#FEF9C3]/55 blur-[110px] pointer-events-none -z-10" />
 
         <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-12 relative z-10">
           {/* Header & Badges */}
           <div className="text-center space-y-4 max-w-3xl mx-auto">
-            <div className="inline-flex items-center gap-2 px-4.5 py-1.5 rounded-full bg-[#FFF1ED] text-[#C2410C] border border-[#FFDAD0] text-[11px] font-black uppercase tracking-widest shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 text-[#E8723E]" />
+            <div className="inline-flex items-center gap-2 px-4.5 py-1.5 rounded-full bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] text-[11px] font-black uppercase tracking-widest shadow-2xs">
+              <Sparkles className="w-3.5 h-3.5 text-[#2563EB]" />
               <span>{content.faqBadge}</span>
             </div>
             
@@ -2175,7 +2189,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                   value={faqSearch}
                   onChange={(e) => setFaqSearch(e.target.value)}
                   placeholder={tr('Search questions, topics, or keywords...', 'ابحث في الأسئلة الشائعة أو الكلمات المفتاحية...', 'Поиск по вопросам, темам или ключевым словам...')}
-                  className={`w-full py-3.5 ${isRTL ? 'pr-11 pl-4' : 'pl-11 pr-4'} bg-white border border-zinc-200/90 rounded-full text-xs sm:text-sm font-semibold text-[#1A1A1D] placeholder:text-zinc-500 outline-none focus:border-[#E8723E] focus:ring-4 focus:ring-[#E8723E]/15 shadow-xs transition-all`}
+                  className={`w-full py-3.5 ${isRTL ? 'pr-11 pl-4' : 'pl-11 pr-4'} bg-white border border-zinc-200/90 rounded-full text-xs sm:text-sm font-semibold text-[#1A1A1D] placeholder:text-zinc-500 outline-none focus:border-[#2563EB] focus:ring-4 focus:ring-[#2563EB]/15 shadow-xs transition-all`}
                 />
                 {faqSearch && (
                   <button 
@@ -2205,7 +2219,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                     className={`px-4 py-2 rounded-full text-xs font-bold transition-colors duration-200 cursor-pointer flex items-center gap-1.5 ${
                       isActive
                         ? 'bg-[#1A1A1D] text-white shadow-md'
-                        : 'bg-white hover:bg-[#FFF8F5] text-zinc-700 hover:text-[#1A1A1D] border border-zinc-200/85 shadow-2xs'
+                        : 'bg-white hover:bg-[#F8FAFF] text-zinc-700 hover:text-[#1A1A1D] border border-zinc-200/85 shadow-2xs'
                     }`}
                   >
                     <span>{cat.label}</span>
@@ -2362,8 +2376,8 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                         key={item.id} 
                         className={`rounded-2xl sm:rounded-3xl transition-all duration-300 overflow-hidden ${
                           isOpen 
-                            ? 'bg-white shadow-[0_18px_45px_rgba(232,114,62,0.08)] border-2 border-[#E8723E]/55' 
-                            : 'bg-white/90 hover:bg-white border border-zinc-200/85 hover:border-[#E8723E]/40 shadow-xs hover:shadow-md'
+                            ? 'bg-white shadow-[0_18px_45px_rgba(37,99,235,0.08)] border-2 border-[#2563EB]/55' 
+                            : 'bg-white/90 hover:bg-white border border-zinc-200/85 hover:border-[#2563EB]/40 shadow-xs hover:shadow-md'
                         }`}
                       >
                         <button 
@@ -2374,20 +2388,20 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                             <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl flex items-center justify-center shrink-0 transition-colors ${
                               isOpen 
                                 ? 'bg-[#1A1A1D] text-white shadow-md' 
-                                : 'bg-[#FFF1ED] text-[#C2410C] group-hover:bg-[#1A1A1D] group-hover:text-white'
+                                : 'bg-[#EFF6FF] text-[#1D4ED8] group-hover:bg-[#1A1A1D] group-hover:text-white'
                             }`}>
                               <ItemIcon className="w-5 h-5 sm:w-6 sm:h-6" />
                             </div>
                             <div className="space-y-1 min-w-0">
                               <div className="flex items-center gap-2">
                                 <span className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
-                                  isOpen ? 'bg-[#FFF1ED] text-[#C2410C]' : 'bg-zinc-100 text-zinc-700'
+                                  isOpen ? 'bg-[#EFF6FF] text-[#1D4ED8]' : 'bg-zinc-100 text-zinc-700'
                                 }`}>
                                   {item.badge}
                                 </span>
                               </div>
                               <h3 className={`font-extrabold text-sm sm:text-base md:text-lg tracking-tight transition-colors ${
-                                isOpen ? 'text-[#C2410C]' : 'text-[#1A1A1D] group-hover:text-[#C2410C]'
+                                isOpen ? 'text-[#1D4ED8]' : 'text-[#1A1A1D] group-hover:text-[#1D4ED8]'
                               }`}>
                                 {item.q}
                               </h3>
@@ -2421,7 +2435,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2">
                                   {item.highlights.map((h, hIdx) => (
                                     <div key={hIdx} className="flex items-center gap-2 p-2.5 rounded-xl bg-[#FAF9F6] border border-zinc-200/80 text-xs font-bold text-[#1A1A1D]">
-                                      <Check className="w-3.5 h-3.5 text-[#C2410C] shrink-0" />
+                                      <Check className="w-3.5 h-3.5 text-[#1D4ED8] shrink-0" />
                                       <span className="truncate">{h}</span>
                                     </div>
                                   ))}
@@ -2431,7 +2445,7 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                                 <div className="pt-2 flex items-center justify-between">
                                   <button
                                     onClick={item.action}
-                                    className="inline-flex items-center gap-1.5 text-xs font-black text-[#C2410C] hover:text-[#9A3412] hover:underline cursor-pointer group/act"
+                                    className="inline-flex items-center gap-1.5 text-xs font-black text-[#1D4ED8] hover:text-[#1E40AF] hover:underline cursor-pointer group/act"
                                   >
                                     <span>{item.actionText}</span>
                                     <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/act:translate-x-0.5 group-hover/act:-translate-y-0.5 rtl:-scale-x-100" />
@@ -2453,9 +2467,9 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
           })()}
 
           {/* Bottom Help Desk & Support Callout — Warm Peach-to-Lemon Studio Gradient */}
-          <div className="max-w-4xl mx-auto rounded-[2.2rem] p-6 sm:p-10 bg-gradient-to-br from-[#FFE8DF] via-[#FFF4EA] to-[#FEF9C3] border border-[#FFDAD0] text-[#1A1A1D] shadow-[0_20px_50px_rgba(26,26,29,0.05)] relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="max-w-4xl mx-auto rounded-[2.2rem] p-6 sm:p-10 bg-gradient-to-br from-[#DBEAFE] via-[#EFF6FF] to-[#E0F2FE] border border-[#BFDBFE] text-[#1A1A1D] shadow-[0_20px_50px_rgba(26,26,29,0.05)] relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="space-y-2 text-center md:text-start relative z-10">
-              <span className="text-[11px] font-black uppercase tracking-widest text-[#C2410C] block">
+              <span className="text-[11px] font-black uppercase tracking-widest text-[#1D4ED8] block">
                 {tr('24/7 Operations Desk', 'فريق الدعم والعمليات', 'Круглосуточный центр поддержки')}
               </span>
               <h3 className="text-xl sm:text-2xl font-extrabold text-[#1A1A1D] tracking-tight">
@@ -2475,14 +2489,14 @@ const LandingPage = ({ onNavigate }: LandingPageProps) => {
                 }}
                 className="px-6 py-3 rounded-full bg-[#1A1A1D] text-white text-xs font-black uppercase tracking-wider hover:bg-[#2A2A2E] transition-colors shadow-md flex items-center gap-2 cursor-pointer"
               >
-                <Bot className="w-4 h-4 text-[#FDBA74]" />
+                <Bot className="w-4 h-4 text-[#93C5FD]" />
                 <span>{tr('Chat with AI Bot', 'تحدث مع المساعد الذكي', 'Чат с ИИ-ассистентом')}</span>
               </button>
               <button
                 onClick={() => onNavigate('contact_us')}
-                className="px-6 py-3 rounded-full bg-white hover:bg-[#FFF8F5] text-[#1A1A1D] border border-zinc-200 text-xs font-black uppercase tracking-wider transition-colors flex items-center gap-2 cursor-pointer shadow-2xs"
+                className="px-6 py-3 rounded-full bg-white hover:bg-[#F8FAFF] text-[#1A1A1D] border border-zinc-200 text-xs font-black uppercase tracking-wider transition-colors flex items-center gap-2 cursor-pointer shadow-2xs"
               >
-                <Phone className="w-4 h-4 text-[#C2410C]" />
+                <Phone className="w-4 h-4 text-[#1D4ED8]" />
                 <span>{tr('Contact Support', 'تواصل معنا', 'Служба поддержки')}</span>
               </button>
             </div>

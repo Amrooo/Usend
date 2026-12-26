@@ -11,6 +11,7 @@ interface HeaderProps {
   onNavigate: (screen: Screen) => void;
   setLoginRole: (role: any) => void;
   setLoginModalOpen: (open: boolean) => void;
+  onOpenGuestOrder?: () => void;
   content: any;
   handleScrollTo: (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => void;
   forceSolid?: boolean;
