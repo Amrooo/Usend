@@ -5,14 +5,15 @@ import {defineConfig, loadEnv} from 'vite';
 
 export default defineConfig(({mode}) => {
   const env = loadEnv(mode, '.', '');
+  const isAdmin = process.env.BUILD_TARGET === 'admin';
 
   return {
-    base: '/',
+    base: isAdmin ? '/usendadmin2026/' : '/',
     build: {
-      outDir: 'dist',
+      outDir: isAdmin ? 'usendadmin2026' : 'dist',
       emptyOutDir: true,
       rollupOptions: {
-        input: path.resolve(__dirname, 'index.html'),
+        input: isAdmin ? path.resolve(__dirname, 'admin.html') : path.resolve(__dirname, 'index.html'),
       }
     },
     plugins: [react(), tailwindcss()],
