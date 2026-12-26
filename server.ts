@@ -8,7 +8,6 @@ process.on('unhandledRejection', (reason: any) => {
 });
 import express from "express";
 import path from "path";
-import { createServer as createViteServer } from "vite";
 import { GoogleGenAI, Type } from "@google/genai";
 import Stripe from "stripe";
 import rateLimit from "express-rate-limit";
@@ -1208,6 +1207,7 @@ async function startServer() {
 
   if (!isProd) {
     const fs = await import('fs');
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       configFile: path.resolve(process.cwd(), "vite.config.ts"),
       mode: "development",

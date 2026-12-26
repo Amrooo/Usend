@@ -1066,7 +1066,6 @@ if (!process.env.FIREBASE_SERVICE_ACCOUNT_KEY) {
 var import_fs2 = __toESM(require("fs"), 1);
 var import_express = __toESM(require("express"), 1);
 var import_path2 = __toESM(require("path"), 1);
-var import_vite = require("vite");
 var import_genai = require("@google/genai");
 var import_stripe = __toESM(require("stripe"), 1);
 var import_express_rate_limit = __toESM(require("express-rate-limit"), 1);
@@ -2078,7 +2077,8 @@ async function startServer() {
   const distAdminPath = import_path2.default.join(process.cwd(), "usendadmin2026");
   if (!isProd) {
     const fs3 = await import("fs");
-    const vite = await (0, import_vite.createServer)({
+    const { createServer: createViteServer } = await import("vite");
+    const vite = await createViteServer({
       configFile: import_path2.default.resolve(process.cwd(), "vite.config.ts"),
       mode: "development",
       server: {
