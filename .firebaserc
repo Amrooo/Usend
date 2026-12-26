@@ -1,15 +1,5 @@
 {
   "projects": {
     "default": "usend-staging-9182"
-  },
-  "targets": {
-    "usend-staging-9182": {
-      "hosting": {
-        "app": [
-          "usend-portal"
-        ]
-      }
-    }
-  },
-  "etags": {}
+  }
 }

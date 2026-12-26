@@ -4,6 +4,7 @@ import { Mail, Lock, LogIn, ArrowRight, AlertCircle, Loader2, User, Building2, G
 import { signInWithEmailAndPassword } from 'firebase/auth';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { auth, db } from '../firebase';
+import { signInWithEmailAndPassword } from 'firebase/auth';
 import { useLanguage } from '../context/LanguageContext';
 import { useApp } from '../context/AppContext';
 import { Screen } from '../types';

@@ -1,16 +1,15 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 
-type Language = 'en' | 'ar' | 'ru';
+type Language = 'en' | 'ar';
 
 interface LanguageContextType {
   language: Language;
   setLanguage: (lang: Language) => void;
   t: (key: string) => string;
-  tr: (en: string, ar?: string, ru?: string) => string;
   isRTL: boolean;
 }
 
-const translations: Partial<Record<Language, Record<string, string>>> = {
+const translations: Record<Language, Record<string, string>> = {
   en: {
     confirm_delivery: 'Confirm Delivery',
     delivery_summary: 'Delivery Summary',
@@ -952,24 +951,17 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [language]);
 
   const t = (key: string) => {
-    const dict = translations[language] || translations.en || {};
-    const translation = dict[key] || translations.en?.[key];
+    const translation = translations[language][key];
     if (translation) return translation;
     
     // Fallback formatting: capitalize first letter and remove underscores
     return key.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
   };
 
-  const tr = (en: string, ar?: string, ru?: string) => {
-    if (language === 'ar') return ar || en;
-    if (language === 'ru') return ru || en;
-    return en;
-  };
-
   const isRTL = language === 'ar';
 
   return (
-    <LanguageContext.Provider value={{ language, setLanguage, t, tr, isRTL }}>
+    <LanguageContext.Provider value={{ language, setLanguage, t, isRTL }}>
       {children}
     </LanguageContext.Provider>
   );
