@@ -214,8 +214,8 @@ var init_AramexAdapter = __esm({
             PaymentType: "P",
             ProductGroup: isDomestic ? "DOM" : "EXP",
             ProductType: isDomestic ? "OND" : payload.isExpress ? "PPX" : "EPX",
-            ActualWeight: { Value: payload.weightKg || payload.weightKb || 1, Unit: "KG" },
-            ChargeableWeight: { Value: payload.weightKg || payload.weightKb || 1, Unit: "KG" },
+            ActualWeight: { Value: payload.weightKg || 1, Unit: "KG" },
+            ChargeableWeight: { Value: payload.weightKg || 1, Unit: "KG" },
             NumberOfPieces: 1,
             Services: payload.codAmount ? "CODS" : "",
             CashOnDeliveryAmount: payload.codAmount ? { Value: payload.codAmount, CurrencyCode: "AED" } : null,
@@ -338,8 +338,8 @@ var init_AramexAdapter = __esm({
                   Height: payload.dimensions.height,
                   Unit: "CM"
                 } : { Length: 10, Width: 10, Height: 10, Unit: "CM" },
-                ActualWeight: { Value: payload.weightKg || payload.weightKb || 1, Unit: "KG" },
-                ChargeableWeight: { Value: payload.weightKg || payload.weightKb || 1, Unit: "KG" },
+                ActualWeight: { Value: payload.weightKg || 1, Unit: "KG" },
+                ChargeableWeight: { Value: payload.weightKg || 1, Unit: "KG" },
                 DescriptionOfGoods: payload.goodsDescription || "Goods",
                 GoodsOriginCountry: payload.senderCountry,
                 NumberOfPieces: 1,
@@ -1066,7 +1066,6 @@ if (!process.env.FIREBASE_SERVICE_ACCOUNT_KEY) {
 var import_fs2 = __toESM(require("fs"), 1);
 var import_express = __toESM(require("express"), 1);
 var import_path2 = __toESM(require("path"), 1);
-var import_vite = require("vite");
 var import_genai = require("@google/genai");
 var import_stripe = __toESM(require("stripe"), 1);
 var import_express_rate_limit = __toESM(require("express-rate-limit"), 1);
@@ -1859,7 +1858,7 @@ app.post("/api/noon/tasks/:mp_task_nr/cancel", async (req, res) => {
     return res.status(500).json({ error: `Connection failed: ${error.message}` });
   }
 });
-var apiKey = process.env.GEMINI_API_KEY;
+var apiKey = process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY;
 var ai = new import_genai.GoogleGenAI({
   apiKey,
   httpOptions: {
@@ -2078,7 +2077,8 @@ async function startServer() {
   const distAdminPath = import_path2.default.join(process.cwd(), "usendadmin2026");
   if (!isProd) {
     const fs3 = await import("fs");
-    const vite = await (0, import_vite.createServer)({
+    const { createServer: createViteServer } = await import("vite");
+    const vite = await createViteServer({
       configFile: import_path2.default.resolve(process.cwd(), "vite.config.ts"),
       mode: "development",
       server: {

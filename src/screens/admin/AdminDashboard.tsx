@@ -308,7 +308,7 @@ function AdminOverview({ onTabChange }: { onTabChange: (tab: any) => void }) {
   );
 }
 
-import { useApp, CourierConnectionStatus } from '../../context/AppContext';
+import { useApp, CourierConnectionStatus, USendUser } from '../../context/AppContext';
 
 // Deterministic generators to simulate 1000 users and 150 merchants safely without memory bloat
 const generateUsersArray = (baseUsers: any[]): any[] => {
@@ -5304,7 +5304,7 @@ export default function AdminDashboard({ onNavigate }: AdminDashboardProps) {
                   onClick={() => {
                     if (typeof Notification !== 'undefined') {
                       Notification.requestPermission().then(perm => {
-                        if (perm === 'granted') triggerToast('Notifications activated successfully!');
+                        if (perm === 'granted') alert('Notifications activated successfully!');
                       });
                     }
                   }}

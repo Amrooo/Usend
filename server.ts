@@ -8,7 +8,6 @@ process.on('unhandledRejection', (reason: any) => {
 });
 import express from "express";
 import path from "path";
-import { createServer as createViteServer } from "vite";
 import { GoogleGenAI, Type } from "@google/genai";
 import Stripe from "stripe";
 import rateLimit from "express-rate-limit";
@@ -926,7 +925,7 @@ app.post("/api/noon/tasks/:mp_task_nr/cancel", async (req, res) => {
 });
 
 // Initialize the Google GenAI SDK (only once)
-const apiKey = process.env.GEMINI_API_KEY;
+const apiKey = process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY;
 const ai = new GoogleGenAI({
   apiKey: apiKey,
   httpOptions: {
@@ -1208,6 +1207,7 @@ async function startServer() {
 
   if (!isProd) {
     const fs = await import('fs');
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       configFile: path.resolve(process.cwd(), "vite.config.ts"),
       mode: "development",
